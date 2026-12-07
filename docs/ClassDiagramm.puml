@@ -1,0 +1,149 @@
+@startuml
+'https://plantuml.com/class-diagram
+
+package UserInterface {
+    ' No class because this will be done in an FXML File
+    ' class UiView { }
+
+    class UiPresenter {
+        - uiModel : UiModel
+        + currentCompanyInput : TextField
+        + currentCompanyKPIs : CompanyKPIs
+        + currentStrategyResult : StrategyResult
+        + currentAutocompleteStockSymbols: List<StockSymbol>
+
+        + initialize()
+        + handleSearchFieldChange(ActionEvent event)
+        + handleSubmit(ActionEvent event)
+    }
+
+    class UiModel {
+        - strategy : AlgorithmStrategy
+        - companyInformationCrawler : CompanyInformationCrawler
+        - quoteDataCrawler : QuoteDataCrawler
+
+        + getCompanySearch(symbol: String): List<StockSymbol>
+        + getCompanyKPIs(symbol: String): CompanyKPIs
+        + getQuoteShort(symbol: String): SimpleStockQuote
+    }
+}
+
+package Crawler {
+    abstract class FinancialModellingPrepHttpClient {
+        + API_KEY: String {readOnly}
+        + httpClient : HttpClient
+        + FinancialModellingPrepHttpClient()
+    }
+
+    class CompanyInformationCrawler extends FinancialModellingPrepHttpClient {
+        'https://financialmodelingprep.com/api/v3/search?query=AA
+        + searchCompany(searchTerm: String): List<StockSymbol>
+        'https://financialmodelingprep.com/api/v3/key-metrics-ttm/AAPL
+        + getCompanyKPIs(symbol: String): CompanyKPIs
+    }
+
+    class QuoteDataCrawler extends FinancialModellingPrepHttpClient {
+        'https://financialmodelingprep.com/api/v3/quote-short/AAPL
+        + getQuoteShort(symbol: String): SimpleStockQuote
+    }
+
+}
+
+package DataTransferObject {
+    class SimpleStockQuote {
+        + symbol: String
+        + price: Double
+        + volume: Integer
+    }
+
+    class StockSymbol {
+        + symbol: String
+        + name: String
+        + currency: String
+        + stockExchange: String
+        + exchangeShortName: String
+    }
+
+    class CompanyKPIs {
+        + revenuePerShareTTM: Double
+        + netIncomePerShareTTM: Double
+        + operatingCashFlowPerShareTTM: Double
+        + freeCashFlowPerShareTTM: Double
+        + cashPerShareTTM: Double
+        + bookValuePerShareTTM: Double
+        + tangibleBookValuePerShareTTM: Double
+        + shareholdersEquityPerShareTTM: Double
+        + marketCapTTM: Long
+        + enterpriseValueTTM: Long
+        + peRatioTTM: Double
+        + priceToSalesRatioTTM: Double
+        + pocfratioTTM: Double
+        + pfcfRatioTTM: Double
+        + pbRatioTTM: Double
+        + ptbRatioTTM: Double
+        + evToSalesTTM: Double
+        + enterpriseValueOverEBITDATTM: Double
+        + evToOperatingCashFlowTTM: Double
+        + evToFreeCashFlowTTM: Double
+        + earningsYieldTTM: Double
+        + freeCashFlowYieldTTM: Double
+        + debtToEquityTTM: Double
+        + debtToAssetsTTM: Double
+        + netDebtToEBITDATTM: Double
+        + currentRatioTTM: Double
+        + interestCoverageTTM: Double
+        + dividendYieldTTM: Double
+        + payoutRatioTTM: Double
+        + roicTTM: Double
+        + returnOnTangibleAssetsTTM: Double
+        + roeTTM: Double
+        + dividendPerShareTTM: Double
+        + debtToMarketCapTTM: Double
+    }
+
+    class StrategyResult {
+        + recommendation : Recommendation
+        + profitability : Integer
+        + stability : Integer
+        + growth : Integer
+        + valuation : Integer
+    }
+
+    enum Recommendation {
+        StrongBuy, Buy, Hold, Sell, StrongSell
+    }
+}
+
+package Strategy {
+    interface AlgorithmStrategy {
+        + calculateResults(kpis: CompanyKPIs) : StrategyResult
+    }
+
+    class MainStrategy implements AlgorithmStrategy {
+        + calculateResults(kpis: CompanyKPIs) : StrategyResult
+    }
+}
+
+class Main extends Application {
+    + start(Stage primaryStage)
+    + main(args : String[])
+}
+
+Main -> UiPresenter
+UiModel <- UiPresenter
+UiView <- UiPresenter
+
+UiModel -> CompanyInformationCrawler
+UiModel -> QuoteDataCrawler
+UiModel -> AlgorithmStrategy
+
+CompanyInformationCrawler -> CompanyKPIs
+CompanyInformationCrawler -> StockSymbol
+QuoteDataCrawler -> SimpleStockQuote
+
+StrategyResult -> Recommendation
+
+AlgorithmStrategy -> StrategyResult
+
+
+@enduml

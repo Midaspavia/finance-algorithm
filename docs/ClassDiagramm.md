@@ -1,0 +1,11 @@
+# Beschreibung Klassendiagramm
+
+Die `main`-Funktion startet die JavaFX-Anwendung.
+
+Im `UserInterface`-Paket befinden sich die Klassen für die JavaFX-Applikation. `UiPresenter` initialisiert das UI, beinhaltet die Handler-Funktionen und erstellt das `UiModel`. Das `UiModel` beinhaltet die aktuelle Algorithmusstrategie sowie den Data Crawler, der Daten von der API holt. Das `Model` wiederum beinhaltet Funktionen, um Firmen für die Suche zu erhalten, KPIs einer Firma abzurufen und den aktuellen Stock Quote (Aktueller Preis).
+
+Im `Crawler`-Paket sind die Crawler, die Daten von der API abrufen, sowie der `HttpClient`, der vorkonfiguriert ist. `FinancialModellingPrepHttpClient` kommt vorkonfiguriert mit dem API-Key, den wir für die Authentifizierung bei unserer Schnittstelle FinancialModellingPrep benötigen. `QuoteDataCrawler` holt die aktuellen Quotes (Preise) der gesuchten Aktie. Der `CompanyInformationCrawler` holt Daten über die einzelne Firma sowie eine Liste von Firmen, nach denen gesucht werden kann. Die Crawler geben die Daten, die sie abgerufen haben, in Form von Java-Klassen zurück. Diese Objekte befinden sich im `DataTransferObject` (DTO)-Paket. Sie beinhalten die benötigten Daten und geben sie durch die Applikation zurück, bis sie auf dem UI dargestellt werden können.
+
+Im `Strategy`-Paket sind die Strategien, die für die Berechnung einer Kaufempfehlung verwendet werden. Alle Strategien müssen das `AlgorithmStrategy`-Interface implementieren, das eine Funktion `calculateResults` beinhaltet, welche basierend auf den erhaltenen KPIs ein `StrategyResult` generiert. Die Klasse `StrategyResult` liegt bei den DTOs und beinhaltet einen Integer für die Kriterien Profitability, Stability, Growth und Valuation. Basierend auf den errechneten Werten wird auch eine Kaufempfehlung generiert, die vom Enum `Recommendation` ist. Eine Kaufempfehlung kann entweder ein (starker) Kauf, Halten oder (starker) Verkauf sein.
+
+Die generierte Empfehlung und die KPIs werden schlussendlich bis zum UI durchgereicht und dem Benutzer dargestellt.

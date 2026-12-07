@@ -1,0 +1,47 @@
+{
+  "profitability": [
+    { "object": "companyKPIs", "value": "roicTTM", "min": 0, "max": 0.3, "direction":  "HIGHER_IS_BETTER" },
+    { "object": "companyKPIs", "value": "roeTTM", "min": 0, "max": 0.4, "direction":  "HIGHER_IS_BETTER" },
+    { "object": "companyKPIs", "value": "returnOnTangibleAssetsTTM", "min":  0, "max": 0.25, "direction": "HIGHER_IS_BETTER" },
+    { "object": "companyRatios", "value": "operatingProfitMarginTTM", "min":  0, "max": 0.25, "direction": "HIGHER_IS_BETTER" },
+    { "object": "companyRatios", "value": "pretaxProfitMarginTTM", "min":  0, "max": 0.22, "direction": "HIGHER_IS_BETTER" },
+    { "object": "companyRatios", "value": "netProfitMarginTTM", "min":  0, "max": 0.18, "direction": "HIGHER_IS_BETTER" }
+
+  ],
+  "stability": [
+    { "object": "companyKPIs", "value": "interestCoverageTTM", "min": 1, "max": 15, "direction": "HIGHER_IS_BETTER" },
+    { "object": "companyKPIs", "value": "debtToEquityTTM", "min": 0, "max": 2, "direction": "LOWER_IS_BETTER" },
+    { "object": "companyKPIs", "value": "debtToAssetsTTM", "min": 0, "max": 1.5, "direction": "LOWER_IS_BETTER" },
+    { "object": "companyKPIs", "value": "currentRatioTTM", "min": 0.3, "max": 2, "direction": "HIGHER_IS_BETTER" },
+    { "object": "companyKPIs", "value": "netDebtToEBITDATTM", "min": 2, "max": 6, "direction": "LOWER_IS_BETTER" },
+    { "object": "companyKPIs", "value": "payoutRatioTTM", "min": 0, "max": 0.9, "direction": "LOWER_IS_BETTER" },
+    { "object": "companyRatios", "value": "cashFlowToDebtRatioTTM", "min": 2, "max": 6, "direction": "LOWER_IS_BETTER"},
+    { "object": "companyRatios", "value": "operatingProfitMarginTTM", "min": 0, "max": 0.25, "direction": "HIGHER_IS_BETTER" },
+    { "object": "companyRatios", "value": "pretaxProfitMarginTTM", "min": 0, "max": 0.22, "direction": "HIGHER_IS_BETTER" },
+    { "object": "companyRatios", "value": "netProfitMarginTTM", "min": 0, "max": 0.18, "direction": "HIGHER_IS_BETTER" }
+  ],
+  "growth": [
+    { "object": "growthKPIs", "min": 0, "max": 1.6, "value": "tenYRevenueGrowthPerShare", "direction": "HIGHER_IS_BETTER" },
+    { "object": "growthKPIs", "min": 0, "max": 0.6, "value": "fiveYRevenueGrowthPerShare", "direction":  "HIGHER_IS_BETTER" },
+    { "object": "growthKPIs", "min": 0, "max": 0.3, "value": "threeYRevenueGrowthPerShare", "direction":  "HIGHER_IS_BETTER" },
+    { "object": "growthKPIs", "min": 0, "max": 2.1, "value": "tenYOperatingCFGrowthPerShare", "direction":  "HIGHER_IS_BETTER" },
+    { "object": "growthKPIs", "min": 0, "max": 0.7, "value": "fiveYOperatingCFGrowthPerShare", "direction":  "HIGHER_IS_BETTER" },
+    { "object": "growthKPIs", "min": 0, "max": 0.4, "value": "threeYOperatingCFGrowthPerShare", "direction":  "HIGHER_IS_BETTER" },
+    { "object": "growthKPIs", "min": 0, "max": 2.1, "value": "tenYNetIncomeGrowthPerShare", "direction":  "HIGHER_IS_BETTER" },
+    { "object": "growthKPIs", "min": 0, "max": 0.7, "value": "fiveYNetIncomeGrowthPerShare", "direction":  "HIGHER_IS_BETTER" },
+    { "object": "growthKPIs", "min": 0, "max": 0.4, "value": "threeYNetIncomeGrowthPerShare", "direction":  "HIGHER_IS_BETTER" },
+    { "object": "growthKPIs", "min": 0, "max": 0.12, "value": "freeCashFlowGrowth", "direction":  "HIGHER_IS_BETTER" },
+    { "object": "growthKPIs", "min": 0, "max": 0.12, "value": "operatingCashFlowGrowth", "direction":  "HIGHER_IS_BETTER" },
+    { "object": "growthKPIs", "min": 0, "max": 0.14, "value": "epsgrowth", "direction":  "HIGHER_IS_BETTER" },
+    { "object": "growthKPIs", "min": 0, "max": 0.12, "value": "netIncomeGrowth", "direction":  "HIGHER_IS_BETTER" },
+    { "object": "growthKPIs", "min": 0, "max": 0.12, "value": "ebitgrowth", "direction":  "HIGHER_IS_BETTER" },
+    { "object": "growthKPIs", "min": 0, "max": 0.10, "value": "revenueGrowth", "direction":  "HIGHER_IS_BETTER" }
+  ],
+  "valuation": [
+    { "object":  "companyKPIs", "min": 0, "max": 0.1, "direction": "HIGHER_IS_BETTER", "value": "freeCashFlowYieldTTM" },
+    { "object":  "companyKPIs", "min": 0, "max": 0.1, "direction": "HIGHER_IS_BETTER", "value": "dividendYieldTTM" },
+    { "object":  "companyKPIs", "min": 10, "max": 30, "direction": "LOWER_IS_BETTER", "value": "evToOperatingCashFlowTTM" },
+    { "object":  "companyKPIs", "min": 10, "max": 30, "direction": "LOWER_IS_BETTER", "value": "evToFreeCashFlowTTM" },
+    { "object":  "companyKPIs", "min": 10, "max": 30, "direction": "LOWER_IS_BETTER", "value": "peRatioTTM" }
+  ]
+}
